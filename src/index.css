@@ -1,0 +1,154 @@
+/* DESIGN SYSTEM - PREMIUM DARK MODE */
+:root {
+  --bg-black: #050505;
+  --bg-neutral: #0a0a0a;
+  --bg-card: rgba(255, 255, 255, 0.03);
+  --border: rgba(255, 255, 255, 0.1);
+  --blue: #3b82f6;
+  --cyan: #22d3ee;
+  --text-primary: #ffffff;
+  --text-secondary: #a3a3a3;
+  --glow: 0 0 40px rgba(59, 130, 246, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-black);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+
+/* UTILITIES */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.justify-between { justify-content: space-between; }
+.items-center { align-items: center; }
+.items-start { align-items: flex-start; }
+.gap-2 { gap: 0.5rem; }
+.gap-4 { gap: 1rem; }
+.gap-8 { gap: 2rem; }
+
+.p-8 { padding: 2rem; }
+.p-12 { padding: 3rem; }
+.pt-72 { padding-top: 18rem; }
+
+.w-full { width: 100%; }
+.max-w-6xl { max-width: 72rem; margin: 0 auto; }
+
+.fixed { position: fixed; }
+.absolute { position: absolute; }
+.inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+.z-50 { z-index: 50; }
+
+/* REPLACING TAILWIND STYLES */
+.premium-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(20px);
+  border-radius: 3rem;
+  padding: 4rem;
+  box-shadow: var(--glow);
+}
+
+.sub-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border);
+  border-radius: 2rem;
+  padding: 2.5rem;
+  transition: all 0.3s ease;
+}
+
+.sub-card:hover {
+  border-color: var(--blue);
+  background: rgba(59, 130, 246, 0.05);
+}
+
+.btn-primary {
+  background: var(--blue);
+  color: white;
+  padding: 1.5rem 3rem;
+  border-radius: 1.5rem;
+  border: none;
+  font-weight: 900;
+  font-size: 1.25rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 10px 40px -10px rgba(59, 130, 246, 0.5);
+}
+
+.btn-primary:active {
+  transform: scale(0.95);
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, #3b82f6, #22d3ee);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.heading-huge {
+  font-size: 8rem;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 0.85;
+}
+
+/* TRACKING INDICATORS */
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.dot-active { background-color: #10b981; box-shadow: 0 0 10px #10b981; }
+.dot-searching { background-color: #ef4444; }
+
+/* GLOBAL CURSOR */
+#global-cursor {
+  position: fixed;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid white;
+  pointer-events: none;
+  z-index: 100000;
+  mix-blend-mode: difference;
+  display: none;
+  transition: transform 0.1s ease-out;
+}
+
+#global-cursor::after {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+}
+
+/* WEBCAM BOX */
+#sensor-container {
+  bottom: 2rem;
+  right: 2rem;
+  width: 320px;
+  background: rgba(0,0,0,0.8);
+  border: 1px solid var(--border);
+  border-radius: 2.5rem;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  backdrop-filter: blur(20px);
+}
+
+.webcam-feed {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  opacity: 0.6;
+}
